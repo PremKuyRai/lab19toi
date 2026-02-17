@@ -124,3 +124,41 @@ void playerLose(){
 	cout << "*                                                     *\n";
 	cout << "*******************************************************\n";
 };
+
+bool Unit::isDead(){
+    if(hp <= 0) return true;
+    else return false;
+}
+
+void Unit::guard(){
+    guard_on = true;
+}
+
+int Unit::beAttacked(int atk){
+    int damage;
+    damage = atk - def;
+    
+    if(damage < 0) damage = 0;
+    if(guard_on == true){
+        damage = damage / 3;
+    }
+    hp = hp - damage;
+    return damage;
+    }
+
+int Unit::attack(Unit &target){
+    return target.beAttacked(atk);
+}
+
+int Unit::heal(){
+    int h = rand() % 21 + 10; 
+    if(hp + h > hpmax){
+        int actual_h = hpmax - hp; 
+        hp = hpmax;                
+        return actual_h;          
+    } else {
+        hp = hp + h;              
+        return h;                 
+    }
+}
+
